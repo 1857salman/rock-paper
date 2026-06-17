@@ -12,5 +12,11 @@ function getComputerChoice() {
   }
 }
 
-let choice = getComputerChoice();
+function getHumanChoice() {
+  let choice = prompt("Enter your choice:");
+  return choice;
+}
+let choice = getHumanChoice();
+
+// let choice = getComputerChoice();
 console.log(choice);
