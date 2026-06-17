@@ -1,4 +1,7 @@
-// console.log("Hello world!");
+// Rock beats scissors, scissors beat paper, and paper beats rock.
+// You can remember all of this with the phrase,
+// rock breaks scissors, scissors cuts paper, paper covers rock.
+
 let humanScore = 0;
 let computerScore = 0;
 
@@ -17,9 +20,48 @@ function getComputerChoice() {
 
 function getHumanChoice() {
   let choice = prompt("Enter your choice:");
-  return choice;
+  return choice.toLowerCase();
 }
-let choice = getHumanChoice();
+// let choice = getHumanChoice();
 
 // let choice = getComputerChoice();
-console.log(choice);
+// console.log(choice);
+
+function playRound(humanChoice, computerChoice) {
+  // humanChoice is compared against the computerChoice and
+  // scores are incremented according to the rules of the game:
+  // rock breaks scissors, scissors cuts paper, paper covers rock
+
+  switch (humanChoice) {
+    case "rock":
+      if (computerChoice === "scissors") {
+        humanScore += 1;
+      } else if (computerChoice === "paper") {
+        computerScore += 1;
+      }
+      break;
+    case "paper":
+      if (computerChoice === "rock") {
+        humanScore += 1;
+      } else if (computerChoice === "scissors") {
+        computerScore += 1;
+      }
+      break;
+    case "scissors":
+      if (computerChoice === "paper") {
+        humanScore += 1;
+      } else if (computerChoice === "rock") {
+        computerScore += 1;
+      }
+      break;
+  }
+  // your code here!
+  console.log("humanScore:", humanScore);
+  console.log("computerScore:", computerScore);
+}
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+console.log("computerSelection:", computerSelection);
+console.log("humanSelection:", humanSelection);
+playRound(humanSelection, computerSelection);
