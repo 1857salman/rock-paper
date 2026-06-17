@@ -1,6 +1,9 @@
 // Rock beats scissors, scissors beat paper, and paper beats rock.
 // You can remember all of this with the phrase,
 // rock breaks scissors, scissors cuts paper, paper covers rock.
+// ---------------------------------------------------------------
+// Problem: Sometimes there is tie in the human and computer selections
+// This may lead to equal score at the end of 5 rounds
 
 let humanScore = 0;
 let computerScore = 0;
@@ -55,13 +58,27 @@ function playRound(humanChoice, computerChoice) {
       }
       break;
   }
-  // your code here!
   console.log("humanScore:", humanScore);
   console.log("computerScore:", computerScore);
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-console.log("computerSelection:", computerSelection);
-console.log("humanSelection:", humanSelection);
-playRound(humanSelection, computerSelection);
+// const humanSelection = getHumanChoice();
+// const computerSelection = getComputerChoice();
+// console.log("computerSelection:", computerSelection);
+// console.log("humanSelection:", humanSelection);
+// playRound(humanSelection, computerSelection);
+
+function playGame() {
+  // play for 5 rounds :
+  for (let i = 0; i < 5; i++) {
+    let humanSelection = getHumanChoice();
+    let computerSelection = getComputerChoice();
+    console.log(computerSelection);
+    playRound(humanSelection, computerSelection);
+  }
+}
+
+playGame();
+console.log("final score is as follows:\n");
+console.log("humanScore:", humanScore);
+console.log("computerScore:", computerScore);
