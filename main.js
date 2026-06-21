@@ -84,6 +84,11 @@ function playGame() {
 // console.log("computerScore:", computerScore);
 
 const buttons = document.querySelectorAll("button");
+const div = document.querySelector("div");
+const para_human = document.createElement("p");
+const para_computer = document.createElement("p");
+div.appendChild(para_human);
+div.appendChild(para_computer);
 
 buttons.forEach((button) => {
   button.addEventListener("click", (event) => {
@@ -94,5 +99,7 @@ buttons.forEach((button) => {
     console.log(`computerSelection: ${computerSelection}`);
 
     playRound(humanSelection, computerSelection);
+    para_human.textContent = `Human Score: ${humanScore}`;
+    para_computer.textContent = `Computer Score: ${computerScore}`;
   });
 });
