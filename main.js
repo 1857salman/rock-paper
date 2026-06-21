@@ -11,7 +11,7 @@ let computerScore = 0;
 function getComputerChoice() {
   // create random no in range 1 to 3.
   let randNo = Math.floor(Math.random() * 3) + 1;
-  console.log(randNo);
+
   if (randNo == 1) {
     return "rock";
   } else if (randNo == 2) {
@@ -78,7 +78,21 @@ function playGame() {
   }
 }
 
-playGame();
-console.log("final score is as follows:\n");
-console.log("humanScore:", humanScore);
-console.log("computerScore:", computerScore);
+// playGame();
+// console.log("final score is as follows:\n");
+// console.log("humanScore:", humanScore);
+// console.log("computerScore:", computerScore);
+
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach((button) => {
+  button.addEventListener("click", (event) => {
+    let humanSelection = event.target.id;
+    console.log(`humanSelection: ${humanSelection}`);
+
+    let computerSelection = getComputerChoice();
+    console.log(`computerSelection: ${computerSelection}`);
+
+    playRound(humanSelection, computerSelection);
+  });
+});
