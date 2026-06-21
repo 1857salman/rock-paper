@@ -87,8 +87,11 @@ const buttons = document.querySelectorAll("button");
 const div = document.querySelector("div");
 const para_human = document.createElement("p");
 const para_computer = document.createElement("p");
+const h3_declare = document.createElement("h3");
+
 div.appendChild(para_human);
 div.appendChild(para_computer);
+div.appendChild(h3_declare);
 
 buttons.forEach((button) => {
   button.addEventListener("click", (event) => {
@@ -101,5 +104,15 @@ buttons.forEach((button) => {
     playRound(humanSelection, computerSelection);
     para_human.textContent = `Human Score: ${humanScore}`;
     para_computer.textContent = `Computer Score: ${computerScore}`;
+
+    if (computerScore === 5) {
+      // alert("You lost!");
+      h3_declare.textContent = "You lost!";
+      buttons.forEach((button) => (button.disabled = true));
+    } else if (humanScore === 5) {
+      // alert("You won!");
+      h3_declare.textContent = "You won!";
+      buttons.forEach((button) => (button.disabled = true));
+    }
   });
 });
