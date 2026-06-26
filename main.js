@@ -82,11 +82,17 @@ function playGame() {
 // console.log("final score is as follows:\n");
 // console.log("humanScore:", humanScore);
 // console.log("computerScore:", computerScore);
-
+const body = document.querySelector("body");
 const buttons = document.querySelectorAll("button");
-const div = document.querySelector("div");
+// const div = document.querySelector("div");
+const div = document.querySelector("div.score");
+
+// display scores
 const para_human = document.createElement("p");
 const para_computer = document.createElement("p");
+
+// display result and restart button
+const divResult = document.createElement("div"); //new part
 const h3_declare = document.createElement("h3");
 const resetBtn = document.createElement("button");
 
@@ -122,8 +128,10 @@ buttons.forEach((button) => {
 });
 
 function displayResult() {
-  div.appendChild(h3_declare);
-  div.appendChild(resetBtn);
+  divResult.appendChild(h3_declare);
+  divResult.appendChild(resetBtn);
+  body.appendChild(divResult);
+
   resetBtn.textContent = "Restart";
   buttons.forEach((button) => (button.disabled = true));
 }
@@ -131,9 +139,11 @@ function displayResult() {
 resetBtn.addEventListener("click", () => {
   buttons.forEach((button) => (button.disabled = false));
   resetBtn.parentNode.removeChild(resetBtn);
-  div.removeChild(h3_declare);
-  div.removeChild(para_human);
-  div.removeChild(para_computer);
+  divResult.removeChild(h3_declare);
+  // div.removeChild(para_human);
+  // div.removeChild(para_computer);
   humanScore = 0;
   computerScore = 0;
+  para_human.textContent = `Your Score: ${humanScore}`;
+  para_computer.textContent = `Computer Score: ${computerScore}`;
 });
